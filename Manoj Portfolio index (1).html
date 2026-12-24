@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Manoj Madasu - Data Analyst, Business Development Associate, and Tech Enthusiast">
+    <meta name="keywords" content="Manoj Madasu, Data Analyst, Business Development, Portfolio, Python, SQL">
+    <title>Manoj Madasu | Portfolio</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Typed.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <!-- ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fefefe;
+            color: #1f2a3a;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode header {
+            background: #1e1e2f;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        body.dark-mode .navbar a {
+            color: #ddd;
+        }
+
+        body.dark-mode .navbar a:hover,
+        body.dark-mode .navbar a.active {
+            color: #00adb5;
+        }
+
+        body.dark-mode .btn,
+        body.dark-mode .resumebtn .btn {
+            background: #00adb5;
+        }
+
+        body.dark-mode .box,
+        body.dark-mode .project-card,
+        body.dark-mode .timeline .content,
+        body.dark-mode .cert-card {
+            background: #1e1e2f;
+            color: #e0e0e0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea {
+            background: #2c2c3a;
+            color: #fff;
+            border-color: #444;
+        }
+
+        body.dark-mode .stars .star {
+            color: #ffc107;
+        }
+
+        body.dark-mode .stars .star.outline {
+            color: #555;
+        }
+
+        /* Loader */
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a192f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .loader-container img {
+            width: 80px;
+        }
+        .loader-container.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 9%;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00adb5;
+            text-decoration: none;
+        }
+        #menu {
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: none;
+        }
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .navbar a {
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #1f2a3a;
+            transition: 0.3s;
+        }
+        .navbar a:hover, .navbar a.active {
+            color: #00adb5;
+        }
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #00adb5;
+            margin-left: 1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: #00adb5;
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #008b8b;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 9%;
+        }
+        .heading {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .heading i, .heading span {
+            color: #00adb5;
+        }
+
+        /* Home with particles */
+        .home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+            text-align: center;
+        }
+        body.dark-mode .home {
+            background: linear-gradient(135deg, #0a0f1f, #121212);
+        }
+        #particles-js {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .home .content {
+            position: relative;
+            z-index: 1;
+        }
+        .home .content h2 {
+            font-size: 3rem;
+        }
+        .home .content p {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+        .typing-text {
+            color: #00adb5;
+            font-weight: 600;
+        }
+        .socials .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            list-style: none;
+        }
+        .social-icons a {
+            font-size: 2rem;
+            color: #1f2a3a;
+            transition: 0.3s;
+        }
+        body.dark-mode .social-icons a {
+            color: #ccc;
+        }
+        .social-icons a:hover {
+            color: #00adb5;
+            transform: translateY(-5px);
+        }
+
+        /* About */
+        .about .container {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+        .intro-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+        .resumebtn {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* Skills */
+        .skills {
+            background: #f9f9ff;
+        }
+        body.dark-mode .skills {
+            background: #121212;
+        }
+        .skill-heading {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .skill {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1rem 2rem;
+            width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        body.dark-mode .skill {
+            background: #1e1e2f;
+        }
+        .skill-row h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .stars {
+            font-size: 1.2rem;
+        }
+        .star {
+            color: #ffc107;
+        }
+        .star.outline {
+            color: #ddd;
+        }
+        body.dark-mode .star.outline {
+            color: #444;
+        }
+
+        /* Education boxes */
+        .education .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .education .box {
+            background: #fff;
+            border-radius: 1rem;
+            overflow: hidden;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .education .box:hover {
+            transform: translateY(-8px);
+        }
+        .education .box .image img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .education .box .content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .education .qoute {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        /* Project Cards */
+        .projects .container .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .project-card {
+            background: #fff;
+            border-radius: 1rem;
+            overflow: hidden;
+            width: 350px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .project-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            background: rgba(0,173,181,0.9);
+            padding: 1rem;
+            transition: 0.3s;
+            color: white;
+            text-align: center;
+        }
+        .project-card:hover .project-overlay {
+            bottom: 0;
+        }
+        .project-overlay h4 {
+            font-size: 1.2rem;
+        }
+        .project-overlay a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Timeline (Experience) */
+        .achievements .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .achievements .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: #00adb5;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .achievements .container {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+        .achievements .container.left {
+            left: 0;
+        }
+        .achievements .container.right {
+            left: 50%;
+        }
+        .achievements .container::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #00adb5;
+            border-radius: 50%;
+            top: 15px;
+            right: -10px;
+            z-index: 1;
+        }
+        .achievements .container.right::before {
+            left: -10px;
+        }
+        .achievements .content {
+            background: #fff;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .achievements .tag h2 {
+            font-size: 1.2rem;
+            color: #00adb5;
+        }
+        @media (max-width: 768px) {
+            .achievements .timeline::after { left: 20px; }
+            .achievements .container { width: 100%; padding-left: 50px; }
+            .achievements .container.right { left: 0; }
+            .achievements .container.left::before, .achievements .container.right::before { left: 10px; }
+        }
+
+        /* Certifications */
+        .certifications {
+            background: #f9f9ff;
+        }
+        body.dark-mode .certifications {
+            background: #121212;
+        }
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .cert-card {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .cert-card i {
+            font-size: 2.5rem;
+            color: #00adb5;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact */
+        .contact .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .contact form {
+            flex: 1;
+            min-width: 280px;
+        }
+        .field, .message {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .field input, .message textarea {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border: 1px solid #ccc;
+            border-radius: 2rem;
+            outline: none;
+            font-size: 1rem;
+        }
+        .field i, .message i {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            color: #00adb5;
+        }
+        .message textarea {
+            height: 120px;
+            resize: none;
+        }
+        .button-area button {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 2rem;
+            background: #00adb5;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a192f;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        .footer .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer .box {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer .box h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        /* Improved quick links format: grid inside box */
+        .footer .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem 1rem;
+            text-align: left;
+        }
+        .footer .quick-links-grid a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer .quick-links-grid a:hover {
+            color: #00adb5;
+            transform: translateX(3px);
+        }
+        .footer .box a i {
+            font-size: 0.8rem;
+        }
+        .footer .share a {
+            display: inline-block;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #ccc;
+        }
+        .footer .share a:hover {
+            color: #00adb5;
+        }
+        .footer .credit {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Scroll top */
+        #scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #00adb5;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        #scroll-top.active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+            #menu {
+                display: block;
+            }
+            .navbar ul {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                flex-direction: column;
+                background: #fff;
+                width: 100%;
+                text-align: center;
+                padding: 2rem 0;
+                transition: 0.3s;
+            }
+            body.dark-mode .navbar ul {
+                background: #1e1e2f;
+            }
+            .navbar ul.active {
+                left: 0;
+            }
+            .home .content h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 4rem 5%;
+            }
+            .footer .quick-links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader-container" id="loader">
+    <img draggable="false" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' stroke='%2300adb5' stroke-width='5' fill='none' stroke-dasharray='70 200' stroke-linecap='round' /%3E%3C/svg%3E" alt="loader">
+</div>
+
+<!-- Header -->
+<header>
+    <a href="#" class="logo">Manoj Madasu</a>
+    <div style="display: flex; align-items: center;">
+        <div id="menu" class="fas fa-bars"></div>
+        <button id="theme-toggle" class="theme-toggle"><i class="fas fa-moon"></i></button>
+    </div>
+    <nav class="navbar">
+        <ul>
+            <li><a class="active" href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Experience</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Home Section -->
+<section class="home" id="home">
+    <div id="particles-js"></div>
+    <div class="content">
+        <h2>Hi There,<br> I'm Manoj Madasu</h2>
+        <p>I specialize in <span class="typing-text"></span></p>
+        <a href="#about" class="btn"><span>About Me</span> <i class="fas fa-arrow-circle-down"></i></a>
+        <div class="socials">
+            <ul class="social-icons">
+                <li><a class="linkedin" href="https://www.linkedin.com/in/manoj-madasu-a6724a2b1" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+                <li><a class="github" href="#" target="_blank"><i class="fab fa-github"></i></a></li>
+                <li><a class="envelope" href="mailto:manojmadasu458@gmail.com"><i class="fas fa-envelope"></i></a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <h2 class="heading"><i class="fas fa-user-alt"></i> About <span>Me</span></h2>
+    <div class="container">
+        <p class="intro-description">
+            I'm <strong>Manoj Madasu</strong>, a passionate <strong>Data Analyst</strong> and <strong>Business Development Associate</strong> based in Hyderabad, India. 
+            With a strong background in data analytics, business development, technical recruitment, and healthcare operations, I thrive on transforming data into actionable insights and driving business growth. 
+            My expertise includes <strong>Python, SQL, Power BI, Machine Learning, Lead Generation, and Client Relationship Management</strong>.
+        </p>
+        <p class="intro-description">
+            I believe in continuous learning and collaboration. Currently, I'm expanding my skills in AI-driven solutions and strategic business development. 
+            Let's connect and create impactful solutions together!
+        </p>
+        <div class="resumebtn">
+            <a href="https://drive.google.com/file/d/1RX15QKiy9sHHRLLfHbhKidtILsxIoCJ4/view?usp=drive_link" target="_blank" class="btn"><span>Resume</span> <i class="fas fa-chevron-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section (Star Ratings) -->
+<section class="skills" id="skills">
+    <h3 class="skill-heading"><i class="fas fa-laptop-code"></i> Skills</h3>
+    <div class="row" id="skillsContainer">
+        <div class="skill"><div class="skill-row"><h3>Python</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div></div>
+        <div class="skill"><div class="skill-row"><h3>SQL</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star outline">☆</span></div></div></div>
+        <div class="skill"><div class="skill-row"><h3>Power BI</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star outline">☆</span></div></div></div>
+        <div class="skill"><div class="skill-row"><h3>Excel</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star outline">☆</span></div></div></div>
+        <div class="skill"><div class="skill-row"><h3>Machine Learning</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star outline">☆</span></div></div></div>
+        <div class="skill"><div class="skill-row"><h3>Business Development</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star outline">☆</span></div></div></div>
+        <div class="skill"><div class="skill-row"><h3>Lead Generation</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star outline">☆</span></div></div></div>
+        <div class="skill"><div class="skill-row"><h3>Client Relations</h3><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star outline">☆</span></div></div></div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section class="education" id="education">
+    <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
+    <p class="qoute">Education is not the learning of facts, but the training of the mind to think.</p>
+    <div class="box-container">
+        <div class="box">
+            <div class="image"><img draggable="false" src="https://picsum.photos/id/20/400/200" alt="college"></div>
+            <div class="content"><h3>B.Tech in Electronics & Communication</h3><p>Siddharth Institute of Engineering & Technology</p><h4>2021-2025 | CGPA: 7.29</h4></div>
+        </div>
+        <div class="box">
+            <div class="image"><img draggable="false" src="https://picsum.photos/id/26/400/200" alt="intermediate"></div>
+            <div class="content"><h3>Intermediate (State Board)</h3><p>Bhashyam IIT JEE Jr College</p><h4>2019-2021 | 8.6</h4></div>
+        </div>
+        <div class="box">
+            <div class="image"><img draggable="false" src="https://picsum.photos/id/15/400/200" alt="school"></div>
+            <div class="content"><h3>10th Grade</h3><p>St. Joseph's High School</p><h4>2017-2019 | CGPA: 8.6</h4></div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="projects" id="projects">
+    <h1 class="heading"><i class="fas fa-laptop-code"></i> My <span>Projects</span></h1>
+    <div class="container">
+        <div class="row">
+            <div class="col s12">
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/104/400/200" alt="Plant Leaf Detection">
+                    <div class="project-overlay">
+                        <h4>Plant Leaf Detection using AI</h4>
+                        <p>CNN-based system to detect plant diseases using TensorFlow/Keras, OpenCV, and image processing.</p>
+                        <a href="#" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/106/400/200" alt="Zomato Clone">
+                    <div class="project-overlay">
+                        <h4>Zomato Clone App using AI</h4>
+                        <p>AI-powered restaurant recommendation system with Python, Flask, and ML models.</p>
+                        <a href="#" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience (Timeline) - Added BookXpert as most recent -->
+<section class="achievements" id="achievements">
+    <h2 class="heading"><i class="fas fa-briefcase"></i> Work <span>Experience</span></h2>
+    <div class="timeline">
+        <!-- NEW: BookXpert Pvt Ltd - Business Development Associate -->
+        <div class="container left">
+            <div class="content">
+                <div class="tag"><h2>Business Development Associate</h2></div>
+                <div class="desc">
+                    <h3>BookXpert Pvt Ltd</h3>
+                    <p>Aug 2025 – Present | Hyderabad, India (On-site)</p>
+                    <p>Driving business growth by generating and converting leads for BookXpert accounting solutions. Conducting client meetings, product demos, and presentations. Managing lead pipeline, executing email marketing and telecalling campaigns, coordinating with internal teams, and building strong client relationships across industries like mills, petrol bunks, and trading businesses.</p>
+                    <p><strong>Key Skills:</strong> Business Development, Lead Generation, Email Marketing, Client Relationship Management, Sales & Communication.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Data Analyst -->
+        <div class="container right">
+            <div class="content">
+                <div class="tag"><h2>Data Analyst</h2></div>
+                <div class="desc">
+                    <h3>CUBE FORE</h3>
+                    <p>Jan 2025 – Jul 2025</p>
+                    <p>Collected, cleaned, analyzed data using Excel, SQL, Python. Built Power BI dashboards for KPI tracking and EDA.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Medical Billing Executive -->
+        <div class="container left">
+            <div class="content">
+                <div class="tag"><h2>Medical Billing Executive</h2></div>
+                <div class="desc">
+                    <h3>Rysa Health Pharmacy</h3>
+                    <p>Aug 2024 – Dec 2024</p>
+                    <p>End-to-end medical billing, claim submission, denial management, CPT/ICD coding, HIPAA compliance.</p>
+                </div>
+            </div>
+        </div>
+        <!-- US IT Technical Recruiter -->
+        <div class="container right">
+            <div class="content">
+                <div class="tag"><h2>US IT Technical Recruiter</h2></div>
+                <div class="desc">
+                    <h3>Tresluar Consultancy Services</h3>
+                    <p>Nov 2023 – Jul 2024</p>
+                    <p>Sourcing, screening, interviewing, onboarding using job portals, Boolean search, social media.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Certifications Section -->
+<section class="certifications" id="certifications">
+    <h2 class="heading"><i class="fas fa-certificate"></i> My <span>Certifications</span></h2>
+    <div class="cert-grid">
+        <div class="cert-card"><i class="fas fa-robot"></i><h3>Cuvette: Zomato Clone App using AI</h3><p>AI-powered web application development.</p></div>
+        <div class="cert-card"><i class="fas fa-microchip"></i><h3>International Conference on Modern Circuits</h3><p>Presented research on VLSI & embedded systems.</p></div>
+        <div class="cert-card"><i class="fas fa-chart-line"></i><h3>Data Analytics with Python</h3><p>Pandas, NumPy, Matplotlib, statistical modeling.</p></div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
+    <div class="container">
+        <div class="image-box" style="flex:1; text-align:center;"><img draggable="false" src="https://picsum.photos/id/1/300/300" alt="contact" style="max-width:100%; border-radius:1rem;"></div>
+        <form id="contact-form">
+            <div class="form-group">
+                <div class="field"><input type="text" name="name" placeholder="Name" required><i class="fas fa-user"></i></div>
+                <div class="field"><input type="email" name="email" placeholder="Email" required><i class="fas fa-envelope"></i></div>
+                <div class="field"><input type="text" name="phone" placeholder="Phone"><i class="fas fa-phone-alt"></i></div>
+                <div class="message"><textarea placeholder="Message" name="message" required></textarea><i class="fas fa-comment-dots"></i></div>
+            </div>
+            <div class="button-area"><button type="submit">Submit <i class="fa fa-paper-plane"></i></button></div>
+        </form>
+    </div>
+</section>
+
+<!-- Footer with improved quick links format -->
+<section class="footer">
+    <div class="box-container">
+        <div class="box">
+            <h3>Manoj Madasu</h3>
+            <p>Thank you for visiting my portfolio. Connect with me over socials. Keep Rising 🚀</p>
+        </div>
+        <div class="box">
+            <h3>Quick Links</h3>
+            <div class="quick-links-grid">
+                <a href="#home"><i class="fas fa-chevron-circle-right"></i> Home</a>
+                <a href="#about"><i class="fas fa-chevron-circle-right"></i> About</a>
+                <a href="#skills"><i class="fas fa-chevron-circle-right"></i> Skills</a>
+                <a href="#education"><i class="fas fa-chevron-circle-right"></i> Education</a>
+                <a href="#projects"><i class="fas fa-chevron-circle-right"></i> Projects</a>
+                <a href="#achievements"><i class="fas fa-chevron-circle-right"></i> Experience</a>
+                <a href="#certifications"><i class="fas fa-chevron-circle-right"></i> Certifications</a>
+                <a href="#contact"><i class="fas fa-chevron-circle-right"></i> Contact</a>
+            </div>
+        </div>
+        <div class="box">
+            <h3>Contact Info</h3>
+            <p><i class="fas fa-envelope"></i> manojmadasu458@gmail.com</p>
+            <p><i class="fas fa-map-marked-alt"></i> Hyderabad, India</p>
+            <div class="share">
+                <a href="https://www.linkedin.com/in/manoj-madasu-a6724a2b1" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:manojmadasu458@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </div>
+    <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a href="#">Manoj Madasu</a> | <span id="currentYear"></span></h1>
+</section>
+
+<a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
+
+<script>
+    // Loader
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('loader');
+        loader.classList.add('hide');
+        setTimeout(() => loader.style.display = 'none', 500);
+    });
+
+    // Typed.js - updated to include Business Development
+    new Typed('.typing-text', {
+        strings: ['Data Analyst', 'Business Development Associate', 'Data Visualization Expert', 'ML Enthusiast'],
+        typeSpeed: 60,
+        backSpeed: 30,
+        loop: true
+    });
+
+    // Particles.js
+    particlesJS('particles-js', {
+        particles: {
+            number: { value: 80, density: { enable: true, value_area: 800 } },
+            color: { value: '#00adb5' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.5, random: false },
+            size: { value: 3, random: true },
+            line_linked: { enable: true, distance: 150, color: '#00adb5', opacity: 0.4, width: 1 },
+            move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out' }
+        },
+        interactivity: { detect_on: 'canvas', events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } } }
+    });
+
+    // Dark mode
+    const toggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+    const icon = toggleBtn.querySelector('i');
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+    }
+    toggleBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        } else {
+            localStorage.setItem('theme', 'light');
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+        }
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menu');
+    const navUl = document.querySelector('.navbar ul');
+    menuBtn.addEventListener('click', () => {
+        navUl.classList.toggle('active');
+        menuBtn.classList.toggle('fa-times');
+    });
+    document.querySelectorAll('.navbar a').forEach(link => {
+        link.addEventListener('click', () => {
+            navUl.classList.remove('active');
+            menuBtn.classList.remove('fa-times');
+            menuBtn.classList.add('fa-bars');
+        });
+    });
+
+    // ScrollReveal
+    ScrollReveal().reveal('.home .content', { delay: 200, origin: 'bottom', distance: '40px' });
+    ScrollReveal().reveal('.about .container', { delay: 200 });
+    ScrollReveal().reveal('.skill', { interval: 100 });
+    ScrollReveal().reveal('.education .box', { interval: 150 });
+    ScrollReveal().reveal('.project-card', { interval: 200 });
+    ScrollReveal().reveal('.timeline .container', { interval: 150, origin: 'left' });
+    ScrollReveal().reveal('.cert-card', { interval: 100 });
+
+    // Scroll top
+    const scrollBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) scrollBtn.classList.add('active');
+        else scrollBtn.classList.remove('active');
+    });
+
+    // Current year
+    document.getElementById('currentYear').innerText = new Date().getFullYear();
+
+    // Contact form
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you for reaching out! I will get back to you soon.');
+        contactForm.reset();
+    });
+
+    // Active nav link
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (scrollY >= sectionTop) current = section.getAttribute('id');
+        });
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
